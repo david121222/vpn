@@ -40,12 +40,30 @@ workflows:
       - name: Get Flutter packages
         script: |
           cd ios && flutter pub get
-      - name: Install CocoaPods dependencies
+      - name: Apply iOS provisioning profiles
         script: |
-          cd ios/ios && pod install
-      - name: Build iOS Release IPA
+          xcode-project use-profiles
+
+      - name: Build iOS IPA
         script: |
-          cd ios
-          flutter build ipa --release --no-codesign
+          xcode-project build-ipa --project ios/Runner.xcodeproj --scheme Runner
+      - name: Diagnose iOS project
+        script: |
+          set -o pipefail
+
+          echo "===== Validate project file ====="
+          plutil -lint ios/Runner.xcodeproj/project.pbxproj
+
+          echo "===== List project targets and schemes ====="
+          xcodebuild -list -project ios/Runner.xcodeproj 2>&1
+
+          echo "===== Show build settings ====="
+          xcodebuild \
+            -project ios/Runner.xcodeproj \
+            -scheme Runner \
+            -showBuildSettings \
+            2>&1 | tee /tmp/xcode-build-settings.log
+      - name: Check IPA
+        script: ls -la build/ios/ipa/
     artifacts:
       - build/ios/ipa/*.ipa
