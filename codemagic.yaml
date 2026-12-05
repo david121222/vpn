@@ -1,0 +1,27 @@
+
+# Codemagic CI/CD for iOS Project (VPN)
+name: VPN Build Pipeline
+
+build:
+  platforms:
+    - ios
+
+steps:
+  - checkout
+
+  # Install Xcode command line tools
+  - name: Setup Environment
+    script: |
+      xcode-select --install
+      sleep 5
+
+  # Fetch Flutter dependencies
+  - name: Get Dependencies
+    script: |
+      cd ios && flutter pub get
+
+  # Build Debug iOS app
+  - name: Build iOS Debug
+    script: |
+      cd ios
+      flutter build ios --debug --no-codesign
