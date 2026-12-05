@@ -13,13 +13,13 @@ workflows:
           flutter config --no-analytics
       - name: Get Flutter packages
         script: |
-          flutter pub get
+          cd ios && flutter pub get
       - name: Run Flutter analyzer
         script: |
-          flutter analyze --no-fatal-infos || true
+          cd ios && flutter analyze --no-fatal-infos || true
       - name: Run Flutter tests
         script: |
-          flutter test --coverage
+          cd ios && flutter test --coverage
     artifacts:
       - build/coverage/lcov.info
 
