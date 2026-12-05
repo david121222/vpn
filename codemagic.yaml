@@ -51,6 +51,6 @@ workflows:
       - name: Build iOS Release IPA
         script: |
           cd ios
-          xcode-project build-ipa --project ios/Runner.xcodeproj --scheme Runner
+          flutter build ipa --release
     artifacts:
       - ios/build/ios/ipa/*.ipa
