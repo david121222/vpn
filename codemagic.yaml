@@ -54,7 +54,3 @@ workflows:
           xcode-project build-ipa --project ios/Runner.xcodeproj --scheme Runner
     artifacts:
       - ios/build/ios/ipa/*.ipa
-    publishing:
-      app_store_connect:
-        auth: integration
-        submit_to_testflight: true
