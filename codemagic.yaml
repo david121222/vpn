@@ -24,12 +24,17 @@ workflows:
       - build/coverage/lcov.info
 
   # ---------------------------------------------------------------
-  # 2. iOS 构建 + 打包 IPA（VPN 主流水线）
+  # 2. iOS 正式包构建 + 打包 IPA（VPN 主流水线）
   # ---------------------------------------------------------------
-  vpn-ios-build:
-    name: VPN iOS Build & Package
+  vpn-ios-release:
+    name: VPN iOS Release IPA
     max_build_duration: 90
+    integrations:
+      app_store_connect: d1
     environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: "com.yourcompany.vpn"
       flutter: stable
       xcode: latest
       cocoapods: default
@@ -40,12 +45,16 @@ workflows:
       - name: Get Flutter packages
         script: |
           cd ios && flutter pub get
-      - name: Install CocoaPods dependencies
+      - name: Apply iOS provisioning profiles
         script: |
-          cd ios/ios && pod install
+          xcode-project use-profiles
       - name: Build iOS Release IPA
         script: |
           cd ios
           flutter build ipa --release
     artifacts:
       - ios/build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
