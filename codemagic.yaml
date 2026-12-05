@@ -46,6 +46,6 @@ workflows:
       - name: Build iOS Release IPA
         script: |
           cd ios
-          flutter build ipa --release --no-codesign
+          flutter build ipa --release
     artifacts:
       - ios/build/ios/ipa/*.ipa
