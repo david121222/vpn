@@ -1,0 +1,15 @@
+{
+  "id" : "58ded96d-7dd1-4f52-b36b-198ef4c5396f",
+  "title" : "[Agent] 项目上传到git",
+  "createdAt" : 1795485409488,
+  "updatedAt" : 1796469057722,
+  "messages" : [ {
+    "role" : "USER",
+    "content" : "[Agent] 项目上传到git",
+    "timestamp" : 1796468953639
+  }, {
+    "role" : "ASSISTANT",
+    "content" : "Discovering relevant files...\nGenerating plan...\nTo upload your project to Git, you'll need to run these commands in your terminal:\n\n1. Initialize a Git repository (if not already initialized):\n   git init\n\n2. Add all files to staging:\n   git add .\n\n3. Commit the changes with a message:\n   git commit -m \"Initial commit\"\n\n4. Push to your remote repository:\n   git push -u origin main\n\nMake sure you have Git installed and configured (git config --global user.email \"your.email@example.com\" && git config --global user.name \"Your Name\") before running these commands.",
+    "timestamp" : 1796469057722
+  } ]
+}
