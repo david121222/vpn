@@ -34,7 +34,7 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: "com.yourcompany.vpn"
+        bundle_identifier: "com.mpx.vpn"
       flutter: stable
       xcode: latest
       cocoapods: default
