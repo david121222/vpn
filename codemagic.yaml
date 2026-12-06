@@ -42,9 +42,6 @@ workflows:
       - name: Enable Flutter analytics opt-out (CI)
         script: |
           flutter config --no-analytics
-      - name: Get Flutter packages
-        script: |
-          cd ios && flutter pub get
       - name: Apply iOS provisioning profiles
         script: |
           xcode-project use-profiles
