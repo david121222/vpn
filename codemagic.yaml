@@ -52,4 +52,4 @@ workflows:
         script: |
           cd ios && xcode-project build-ipa --project ios/Runner.xcodeproj --scheme Runner
     artifacts:
-      - ios/build/ios/ipa/*.ipa
+      - build/ios/ipa/*.ipa
