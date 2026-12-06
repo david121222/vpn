@@ -47,9 +47,9 @@ workflows:
           cd ios && flutter pub get
       - name: Apply iOS provisioning profiles
         script: |
-          cd ios && xcode-project use-profiles
+          xcode-project use-profiles
       - name: Build iOS Release IPA
         script: |
-          cd ios && xcode-project build-ipa --project ios/Runner.xcodeproj --scheme Runner
+          xcode-project build-ipa --project ios/Runner.xcodeproj --scheme Runner
     artifacts:
       - build/ios/ipa/*.ipa
