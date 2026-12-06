@@ -44,7 +44,7 @@ workflows:
           flutter config --no-analytics
       - name: Get Flutter packages
         script: |
-          flutter pub get
+          cd ios && flutter pub get
       - name: Apply iOS provisioning profiles
         script: |
           xcode-project use-profiles
